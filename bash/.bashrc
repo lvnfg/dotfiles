@@ -197,3 +197,11 @@ if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then debian_chroot=
 # Set default prompt info & colors
 PS1='${debian_chroot:+($debian_chroot)}\[\033[00;96m\]\u\[\033[00;90m\]@\[\033[00;31m\]\h\[\033[00m\] \[\033[00;32m\]\w\[\033[00m\] \[\033[00;90m\]`getGitBranchStatus`\[\033[00m\] `getGitFileStatus`
 \[\033[00;90m\]\$\[\033[00m\] '
+
+# --------------------------------------------------------------------------
+# SSH KEY
+# --------------------------------------------------------------------------
+SOCK_PATH="${XDG_RUNTIME_DIR:-/tmp}/ssh-agent-${UID}.sock"
+if [[ -S "$SOCK_PATH" ]]; then
+  export SSH_AUTH_SOCK="$SOCK_PATH"
+fi
