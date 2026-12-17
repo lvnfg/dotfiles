@@ -62,7 +62,7 @@ function is_in_git_repo() {
 # --------------------------------------------------------------------------
 # FZF
 # --------------------------------------------------------------------------
-export FZF_DEFAULT_COMMAND="find '~/repos' -type f 2> /dev/null | grep -v -e '\.git' -e '\.swp'"
+export FZF_DEFAULT_COMMAND="find $HOME/repos -type f 2> /dev/null | grep -v -e '\.git' -e '\.swp'"
 export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 
 function fzf-down() {
@@ -80,27 +80,27 @@ function fzf-down() {
 }
 
 function fzf-change-directory-all-dir() {
-    result=$(find ~ -type d 2> /dev/null | grep -v -e "\.git" | fzf-down)
+    result=$(find $HOME -type d 2> /dev/null | grep -v -e "\.git" | fzf-down)
 	if [[ ! -z "$result" ]]; then cd "$result" && echo -e "pwd changed to: $result \c" && getGitFileStatus && echo ; fi
 }
 
 function fzf-change-directory-repos-dir() {
-    result=$(find ~/repos -type d 2> /dev/null | grep -v -e "\.git" | fzf-down)
+    result=$(find $HOME/repos -type d 2> /dev/null | grep -v -e "\.git" | fzf-down)
 	if [[ ! -z "$result" ]]; then cd "$result" && echo -e "pwd changed to: $result \c" && getGitFileStatus && echo ; fi
 }
 
 function fzf-open-file-in-vim-all-files() {
-    result=$(find ~ -type f 2> /dev/null | grep -v -e "\.git" -e "\.swp" | fzf-down --preview 'bat --color=always {}')
+    result=$(find $HOME -type f 2> /dev/null | grep -v -e "\.git" -e "\.swp" | fzf-down --preview 'bat --color=always {}')
     if [[ ! -z "$result" ]]; then nvim "$result" ; fi
 }
 
 function fzf-open-file-in-vim-repos-files() {
-    result=$(find ~/repos -type f 2> /dev/null | grep -v -e "\.git" -e "\.swp" | fzf-down --preview 'bat --color=always {}')
+    result=$(find $HOME/repos -type f 2> /dev/null | grep -v -e "\.git" -e "\.swp" | fzf-down --preview 'bat --color=always {}')
     if [[ ! -z "$result" ]]; then nvim "$result" ; fi
 }
 
 function fzf-script-run() {
-    result=$(find ~ -type f 2> /dev/null | grep -E ".*\.(sh$|py$)" | fzf-down --preview 'bat --color=always {}')
+    result=$(find $HOME -type f 2> /dev/null | grep -E ".*\.(sh$|py$)" | fzf-down --preview 'bat --color=always {}')
     if [[ -z "$result" ]]; then return ; fi
     extension="${result##*.}"
     if [[ "$extension" = "sh" ]]; then
@@ -112,7 +112,7 @@ function fzf-script-run() {
 
 function fzf-difftool() {
 # Compare any 2 files. To compare a single file with its most recent commit, cancel (press ESC) the 2nd file
-	file1=$(find ~ -type f 2> /dev/null | grep -v -e ".git" | fzf-down --preview 'bat --color=always {}')
+	file1=$(find $HOME -type f 2> /dev/null | grep -v -e ".git" | fzf-down --preview 'bat --color=always {}')
 	if [[ ! -z "$file1" ]]; then
 	    file2=$(find ~ -type f 2> /dev/null | grep -v -e ".git" | fzf-down --preview 'bat --color=always {}')
 	    if [[ ! -z "$file1" && ! -z "$file2" ]]; then
